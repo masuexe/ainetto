@@ -1,0 +1,44 @@
+# EXE6 local RTX 4060 (8 GB VRAM) + 32-thread CPU baseline run.
+# Establishes weak-to-strong Elo progression before changing decision cadence or scaling model width.
+[env]
+games = ["exe6"]
+envs = 256
+threads = 16
+builders = 4
+k = 4
+delay = [6, 30]
+
+[ppo]
+steps = 128
+chunk = 128
+epochs = 3
+minibatch_chunks = 16
+norm_warmup_steps = 16
+
+[curriculum]
+start = 250
+final = 1000
+step = 125
+band = 250
+bot = "masher"
+winrate = 0.75
+min_rounds = 100
+max_updates = 400
+
+[league]
+snapshot_every = 10
+
+[eval]
+games = ["exe6"]
+bots = ["still", "mover", "masher", "shooter", "dodger"]
+every = 100
+envs = 40
+threads = 4
+rounds = 2
+
+[run]
+updates = 10000
+checkpoint_every = 50
+device = "auto"
+torch_threads = 2
+update_threads = 2

@@ -1,0 +1,37 @@
+# Short local EXE6 GPU smoke test on RTX 4060 (8 GB VRAM).
+[env]
+games = ["exe6"]
+envs = 32
+threads = 8
+builders = 2
+k = 4
+delay = [6, 30]
+
+[ppo]
+steps = 32
+chunk = 16
+epochs = 2
+minibatch_chunks = 8
+norm_warmup_steps = 4
+
+[league]
+snapshot_every = 5
+
+[curriculum]
+min_rounds = 10
+max_updates = 10
+
+[eval]
+games = ["exe6"]
+bots = ["still", "mover", "masher"]
+every = 10
+envs = 12
+threads = 4
+rounds = 1
+
+[run]
+updates = 10
+checkpoint_every = 10
+device = "auto"
+torch_threads = 2
+update_threads = 2

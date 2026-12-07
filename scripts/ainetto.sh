@@ -24,6 +24,9 @@ Commands:
   eval <run_dir> [...]          Evaluate a checkpoint/run against EXE6 bots and report Elo.
   export <run_dir> [out_file]   Export safetensors weights + parity fixture for saito.
   play <weights_file>           Launch saito with --features ai and SAITO_AI_WEIGHTS set.
+  trace [args...]               Export zero-ROM battle trace + attention X-Ray JSON.
+  metrics [tb|delay-sweep|arena ...]  Export TB curves, delay sweep, or Elo arena JSON.
+  preview [port]                Serve the zero-ROM Web Attention X-Ray Studio locally.
 EOF
 }
 
@@ -137,6 +140,33 @@ PY
     weights="$(realpath "$weights")"
     cd "$SAITO_DIR"
     exec env SAITO_AI_WEIGHTS="$weights" cargo run --release -p saito --features ai --bin saito
+    ;;
+
+  trace)
+    cd "$TRAIN_DIR"
+    exec uv run --no-sync python "$ROOT/scripts/export_trace.py" --cache "$CACHE_DIR" "$@"
+    ;;
+
+  metrics)
+    sub="${1:-}"
+    if [ -z "$sub" ]; then
+      echo "error: metrics requires <tb|delay-sweep>" >&2
+      usage
+      exit 2
+    fi
+    shift
+    cd "$TRAIN_DIR"
+    if [ "$sub" = "delay-sweep" ] || [ "$sub" = "arena" ]; then
+      exec uv run --no-sync python "$ROOT/scripts/export_metrics.py" "$sub" --cache "$CACHE_DIR" "$@"
+    else
+      exec uv run --no-sync python "$ROOT/scripts/export_metrics.py" "$sub" "$@"
+    fi
+    ;;
+
+  preview)
+    port="${1:-4173}"
+    echo "Serving AINetto Attention X-Ray Studio at http://127.0.0.1:${port}/"
+    exec python3 -m http.server "$port" --bind 127.0.0.1 --directory "$ROOT/web"
     ;;
 
   *)

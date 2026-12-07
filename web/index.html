@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>AINetto — Tactical Grid-Card RL &amp; Attention X-Ray Studio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-row">
+          <span class="brand-logo" aria-hidden="true">AI</span>
+          <h1>AINetto</h1>
+          <span class="badge badge-accent">Attention X-Ray Studio</span>
+        </div>
+        <p class="subtitle">
+          Recurrent Transformer-PPO trained on a single consumer RTX 4060 for 60 FPS tactical grid-card combat — zero-ROM browser inspector.
+        </p>
+      </div>
+      <div class="header-meta">
+        <span class="pill" id="pill-params">1.16M Params</span>
+        <span class="pill" id="pill-macs">2.2M MACs/step</span>
+        <span class="pill pill-live" id="pill-hardware">RTX 4060 Laptop</span>
+        <a class="repo-link" id="repo-link" href="https://github.com/masuexe/ainetto" target="_blank" rel="noopener">
+          GitHub Repo ↗
+        </a>
+      </div>
+    </header>
+
+    <div class="tabs-bar" role="tablist" aria-label="AINetto Studio Views">
+      <button type="button" class="tab-btn" role="tab" id="tab-xray" aria-selected="true" data-panel="panel-xray">
+        Battle &amp; Attention X-Ray
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-experiments" aria-selected="false" data-panel="panel-experiments">
+        Experiments &amp; Delay Stress
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-io" aria-selected="false" data-panel="panel-io">
+        Model I/O &amp; Disclosure
+      </button>
+    </div>
+
+    <main class="main-stage">
+      <!-- PANEL 1: BATTLE X-RAY -->
+      <section id="panel-xray" role="tabpanel" aria-labelledby="tab-xray">
+        <div class="panel-inner">
+          <div class="match-picker" id="match-picker" aria-label="Select exported match"></div>
+
+          <div class="commentary-strip" id="match-commentary">
+            <span class="commentary-badge" id="commentary-badge">LOADING</span>
+            <p id="commentary-text">Loading zero-ROM battle trace and Transformer attention weights…</p>
+          </div>
+
+          <div class="studio-grid">
+            <!-- Left: Tactical Arena + Controls + Value Timeline -->
+            <div class="arena-column">
+              <div class="card arena-card">
+                <div class="hud-bar">
+                  <div class="hud-side hud-ai">
+                    <div class="hud-label-row">
+                      <span class="side-name" id="hud-ai-name">AINetto Agent</span>
+                      <span class="hp-readout" id="hud-ai-hp">-- / -- HP</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill bar-ai" id="bar-ai-hp"></div></div>
+                    <div class="sub-metrics">
+                      <span>Gauge <strong id="hud-gauge">0%</strong></span>
+                      <span>Hand <strong id="hud-hand-cnt">0</strong></span>
+                      <span>Folder <strong id="hud-folder-cnt">0</strong></span>
+                    </div>
+                  </div>
+
+                  <div class="hud-center">
+                    <div class="phase-chip" id="hud-phase">FIGHT</div>
+                    <div class="clock-readout" id="hud-clock">0.0s</div>
+                    <div class="turn-readout" id="hud-turn">Turn 1 · Delay --ms</div>
+                  </div>
+
+                  <div class="hud-side hud-opp">
+                    <div class="hud-label-row">
+                      <span class="hp-readout" id="hud-opp-hp">-- / -- HP</span>
+                      <span class="side-name" id="hud-opp-name">Opponent</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill bar-opp" id="bar-opp-hp"></div></div>
+                    <div class="sub-metrics sub-metrics-right">
+                      <span>Outcome <strong id="hud-outcome">--</strong></span>
+                      <span>Cadence <strong id="hud-hz">15 Hz</strong></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="canvas-wrap">
+                  <canvas id="arena-canvas" width="900" height="460" aria-label="6 by 3 tactical battle arena with Transformer attention heatmap"></canvas>
+                </div>
+
+                <div class="legend-strip">
+                  <span><i class="dot dot-ai"></i> AI Fighter &amp; Territory</span>
+                  <span><i class="dot dot-opp"></i> Opponent &amp; Territory</span>
+                  <span><i class="dot dot-atk"></i> Active Attack / Projectile</span>
+                  <span><i class="dot dot-heat"></i> Transformer Attention X-Ray</span>
+                  <span><i class="dot dot-crack"></i> Cracked / Hole Panel</span>
+                </div>
+
+                <div class="controls-bar">
+                  <div class="controls-group">
+                    <button type="button" class="btn btn-primary" id="btn-play" title="Play / Pause (Space)">▶ Play</button>
+                    <button type="button" class="btn" id="btn-prev" title="Previous decision (Left Arrow)">◀ Step</button>
+                    <button type="button" class="btn" id="btn-next" title="Next decision (Right Arrow)">Step ▶</button>
+                    <select id="speed-select" class="select-ctrl" aria-label="Playback speed">
+                      <option value="0.5">0.5×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="2">2×</option>
+                      <option value="4">4×</option>
+                    </select>
+                  </div>
+
+                  <div class="controls-group">
+                    <label class="toggle-ctrl">
+                      <input type="checkbox" id="toggle-xray" checked />
+                      <span>Attention X-Ray (X)</span>
+                    </label>
+                    <label class="toggle-ctrl">
+                      <input type="checkbox" id="toggle-values" checked />
+                      <span>Tile Scores</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="scrubber-block">
+                  <div class="scrubber-header">
+                    <span>Value Head Estimate (Expected Return) &amp; Decision Timeline</span>
+                    <span class="mono" id="frame-counter">Frame 0 / 0</span>
+                  </div>
+                  <div id="value-timeline" class="value-timeline" aria-label="Clickable Value function timeline"></div>
+                  <input type="range" id="frame-slider" min="0" max="0" value="0" aria-label="Seek battle decision frame" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: AI Brain Inspector -->
+            <aside class="inspector-column">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Policy Decision</h2>
+                  <span class="mono muted" id="policy-entropy">H = --</span>
+                </div>
+                <div class="chosen-action-box">
+                  <span class="chosen-label">Chosen Action</span>
+                  <div class="chosen-value" id="chosen-action">--</div>
+                  <div class="chosen-sub">
+                    <span>Value <strong class="mono" id="value-now">--</strong></span>
+                    <span>Legal <strong class="mono" id="legal-cnt">--</strong></span>
+                  </div>
+                </div>
+                <div class="prob-list" id="prob-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>Attention Pool Breakdown</h2>
+                  <span class="mono muted">4 pooling heads</span>
+                </div>
+                <p class="card-hint">
+                  Exact weight assigned by the Transformer's learned readout pooling across observation token sets at this tick.
+                </p>
+                <div class="attn-bars" id="set-attn-bars"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 id="hand-card-title">Active Hand &amp; Chip Fingerprints</h2>
+                  <span class="mono muted" id="hand-subtitle">3×3 reach</span>
+                </div>
+                <div class="hand-grid" id="hand-grid"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: EXPERIMENTS & DELAY STRESS -->
+      <section id="panel-experiments" role="tabpanel" aria-labelledby="tab-experiments" hidden>
+        <div class="panel-inner">
+          <div class="kpi-grid" id="exp-kpis"></div>
+
+          <div class="charts-grid">
+            <article class="card chart-card">
+              <div class="card-header">
+                <h2>Learner Elo Progression</h2>
+                <span class="mono muted">PFSP Self-Play League</span>
+              </div>
+              <div class="chart-host" id="chart-elo"></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header">
+                <h2>Reaction-Delay Stress Test (Failure Mode)</h2>
+                <span class="mono muted">Winrate vs Human Latency (ms)</span>
+              </div>
+              <div class="chart-host" id="chart-delay"></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header">
+                <h2>Scripted Bot League Winrates</h2>
+                <span class="mono muted">still / mover / masher / shooter / dodger</span>
+              </div>
+              <div class="chart-host" id="chart-bots"></div>
+            </article>
+
+            <article class="card chart-card">
+              <div class="card-header">
+                <h2>PPO Value Explained Variance &amp; Stall Rate</h2>
+                <span class="mono muted">Training health &amp; judged-ending rate</span>
+              </div>
+              <div class="chart-host" id="chart-ppo"></div>
+            </article>
+          </div>
+
+          <article class="card" id="arena-card-panel">
+            <div class="card-header">
+              <h2>Mirrored Duplicate Arena &amp; Bradley-Terry Elo</h2>
+              <span class="mono muted" id="arena-status">Waiting for final multi-run evaluation</span>
+            </div>
+            <div id="arena-content" class="arena-table-wrap"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANEL 3: MODEL I/O & DISCLOSURE -->
+      <section id="panel-io" role="tabpanel" aria-labelledby="tab-io" hidden>
+        <div class="panel-inner">
+          <div class="two-col">
+            <article class="card">
+              <div class="card-header">
+                <h2>Representative Input → Output</h2>
+                <span class="mono muted">Live decoded from active trace</span>
+              </div>
+              <p class="card-hint">
+                Concrete single-tick observation tokens fed into the Set-Transformer + GRU policy and its resulting masked action probabilities, value estimate, and pooling attention.
+              </p>
+              <div class="io-grid" id="io-summary"></div>
+              <details class="raw-details">
+                <summary>Inspect raw JSON snapshot (Fight + Custom Screen)</summary>
+                <pre class="code-block" id="io-raw-json"></pre>
+              </details>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h2>Architecture, Limitations &amp; Attribution</h2>
+                <span class="mono muted">AI OpenBuild Checklist</span>
+              </div>
+              <div class="prose-block">
+                <h3>Neural Architecture</h3>
+                <ul>
+                  <li><strong>Per-set Token Encoders:</strong> Running-normalized MLPs + hashed name embeddings for 8 structured sets (<code>general</code>, <code>panels[18]</code>, <code>objects[48]</code>, <code>hand[6]</code>, <code>used[1]</code>, <code>slots[12]</code>, <code>rules[96]</code>, <code>forms[12]</code>).</li>
+                  <li><strong>Transformer + Attention Pool:</strong> Pre-LN multi-head self-attention across active field/hand tokens, followed by 4 learned readout pooling heads.</li>
+                  <li><strong>Delay-Aware GRU Memory:</strong> 256-unit GRU conditioned on <code>[pooled_summary, previous_action_onehot]</code> so the agent remembers its own actions during reaction latency windows (<code>delay = 2..30</code> ticks).</li>
+                  <li><strong>Hybrid Policy Heads:</strong> 20-way joint fight action head (5 directions × Chip × Buster), 12-slot Custom Screen pointer head + 5 cross-form entries, and scalar value critic (~1.16M params, ~2.2M MACs/step).</li>
+                </ul>
+
+                <h3>Documented Limitations &amp; Failure Cases</h3>
+                <ul>
+                  <li><strong>Reaction-Delay Cliff:</strong> Stress-testing the same checkpoint from 100ms (<code>delay=6</code>) to 500ms (<code>delay=30</code>) exposes sharp win-rate drops against fast linear pressure, visible directly in the <em>Failure Case</em> replay and Delay Stress chart.</li>
+                  <li><strong>Stall / Judge-Ruling Tendency:</strong> Early baseline runs with high HP shaping can over-prioritize dodging into timeout decisions (<code>judged</code> rate), motivating the <code>exe6-fast</code> ablation (30 Hz cadence, chip-landing bonus, stronger stall penalty).</li>
+                  <li><strong>Cross-Runtime Parity Testing:</strong> Exported <code>.safetensors</code> checkpoints are validated against parity fixtures to confirm PyTorch ↔ Rust inference agreement within <code>1e-4</code>.</li>
+                </ul>
+
+                <h3>Pre-Existing Components vs. Hackathon Work</h3>
+                <ul>
+                  <li><strong>Pre-existing:</strong> <code>saito</code> (MPL-2.0 community rollback/headless simulation engine, Rust observation encoder, and base <code>saito_ai</code> trainer).</li>
+                  <li><strong>Built for AI OpenBuild (Nov–Dec 2026):</strong> <code>ainetto</code> single-GPU RTX 4060 training workspace &amp; ablation configs (<code>baseline</code> vs <code>fastchip</code>), trained EXE6 policies, reaction-delay stress-test harness, zero-ROM attention trace exporter (<code>export_trace.py</code> &amp; <code>export_metrics.py</code>), and this interactive Web Battle &amp; Attention X-Ray Studio.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

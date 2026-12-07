@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "AINetto",
+  "subtitle": "Tactical Grid-Card Combat RL & Attention X-Ray on a Single Consumer GPU",
+  "repo_url": "https://github.com/masuexe/ainetto",
+  "metrics_tb": "public/data/metrics_tb.json",
+  "delay_sweep": "public/data/preview_delay_sweep.json",
+  "arena_eval": null,
+  "traces": [
+    {
+      "id": "base-150-dodger",
+      "file": "public/data/preview_trace.json",
+      "title": "Baseline @150 vs Dodger (100ms Delay)",
+      "tag": "early-ckpt",
+      "outcome": "win",
+      "delay_ticks": 6,
+      "summary": "Early RTX 4060 checkpoint (150 updates, ~15 min of training) already locks attention onto enemy coordinates and fires aligned beam attacks."
+    },
+    {
+      "id": "failure-delay30",
+      "file": "public/data/failure_delay30.json",
+      "title": "Failure Case: 500ms Reaction Delay vs Masher",
+      "tag": "failure-case",
+      "outcome": "loss",
+      "delay_ticks": 30,
+      "summary": "Same @150 policy stressed at 30-tick (500ms) latency: stale observations cause late dodges and mistimed chip openings against rapid offense."
+    }
+  ]
+}

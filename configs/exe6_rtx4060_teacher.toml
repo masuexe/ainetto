@@ -1,0 +1,57 @@
+# Stage 2 EXE6 RTX 4060 config: warm-start from exe6-base with lookahead teacher distillation,
+# lower entropy penalty, attack-chip landing bonus, and higher masher/shooter opponent weight.
+# Example:
+#   ./scripts/ainetto.sh train exe6-teacher configs/exe6_rtx4060_teacher.toml \
+#     --init-from runs/exe6-base/checkpoints/ckpt_0002600.pt
+[env]
+games = ["exe6"]
+envs = 256
+threads = 16
+builders = 4
+k = 4
+delay = [6, 24]
+landed_bonus = 0.03
+teacher_rate = 0.15
+teacher_margin = 0.02
+
+[ppo]
+steps = 128
+chunk = 128
+epochs = 3
+minibatch_chunks = 16
+norm_warmup_steps = 16
+entropy = 0.002
+teacher = 0.3
+
+[curriculum]
+start = 500
+final = 1000
+step = 125
+band = 250
+bot = "masher"
+winrate = 0.75
+min_rounds = 100
+max_updates = 250
+
+[league]
+self_play = 0.40
+snapshots = 0.25
+bots = 0.35
+bot_names = ["still", "mover", "masher", "shooter", "dodger"]
+bot_weights = [0.05, 0.05, 0.35, 0.45, 0.10]
+snapshot_every = 10
+
+[eval]
+games = ["exe6"]
+bots = ["still", "mover", "masher", "shooter", "dodger"]
+every = 100
+envs = 40
+threads = 4
+rounds = 2
+
+[run]
+updates = 4000
+checkpoint_every = 50
+device = "auto"
+torch_threads = 2
+update_threads = 2

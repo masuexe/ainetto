@@ -93,12 +93,22 @@ PY
     fi
     cfg="$(realpath "$cfg")"
     run_dir="$RUNS_DIR/$name"
+    extra=()
+    while [ "$#" -gt 0 ]; do
+      if [ "$1" = "--init-from" ] && [ "$#" -ge 2 ]; then
+        extra+=("--init-from" "$(realpath "$2")")
+        shift 2
+      else
+        extra+=("$1")
+        shift
+      fi
+    done
     cd "$TRAIN_DIR"
     exec uv run --no-sync python -m saito_ai.train \
       --run-dir "$run_dir" \
       --config "$cfg" \
       --set "env.cache=\"$CACHE_DIR\"" \
-      "$@"
+      "${extra[@]}"
     ;;
 
   eval)
@@ -110,9 +120,19 @@ PY
     fi
     shift
     target="$(realpath "$target")"
+    extra=()
+    while [ "$#" -gt 0 ]; do
+      if [ "$1" = "--vs" ] && [ "$#" -ge 2 ]; then
+        extra+=("--vs" "$(realpath "$2")")
+        shift 2
+      else
+        extra+=("$1")
+        shift
+      fi
+    done
     cd "$TRAIN_DIR"
     dev="$(uv run --no-sync python -c 'import torch; print("cuda" if torch.cuda.is_available() else "cpu")')"
-    exec uv run --no-sync python -m saito_ai.evaluate "$target" --games exe6 --device "$dev" "$@"
+    exec uv run --no-sync python -m saito_ai.evaluate "$target" --games exe6 --device "$dev" "${extra[@]}"
     ;;
 
   export)

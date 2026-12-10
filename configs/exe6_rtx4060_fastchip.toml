@@ -1,6 +1,8 @@
-# EXE6 fast-chip local RTX 4060 config: tighter 30 Hz cadence (k=2), low minimum reaction delay,
-# small attack-chip landing bonus, and higher judge-ruling stall penalty.
-# Use after exe6_rtx4060_baseline establishes a verified reference run.
+# Stage 4 EXE6 fast-chip local RTX 4060 (8 GB VRAM) config: tighter 30 Hz cadence (k=2),
+# low minimum reaction delay, light teacher distillation, and higher judge-ruling stall penalty.
+# Warm-start from Stage 3 once masher and shooter exceed 80%+ at full 1000 HP:
+#   ./scripts/ainetto.sh train exe6-fastchip configs/exe6_rtx4060_fastchip.toml \
+#     --init-from runs/exe6-stage3/checkpoints/latest
 [env]
 games = ["exe6"]
 envs = 256
@@ -8,32 +10,45 @@ threads = 16
 builders = 4
 k = 2
 delay = [2, 24]
+full_lists = 0.25
 landed_bonus = 0.02
+teacher_rate = 0.10
+teacher_margin = 0.02
 
 [ppo]
 steps = 128
 chunk = 128
 epochs = 3
-minibatch_chunks = 16
+minibatch_chunks = 64
+accumulate = 4
 norm_warmup_steps = 16
+lr = 1e-4
+lr_final = 0.1
+entropy = 0.002
+teacher = 0.10
 
 [reward]
 judged_cost = 0.85
-hp_start = 1.0
-hp_end = 0.25
+hp_start = 0.6
+hp_end = 0.2
 hp_anneal_updates = 3000
 
 [curriculum]
-start = 250
+start = 1000
 final = 1000
 step = 125
 band = 250
 bot = "masher"
-winrate = 0.75
+winrate = 0.80
 min_rounds = 100
 max_updates = 400
 
 [league]
+self_play = 0.45
+snapshots = 0.25
+bots = 0.30
+bot_names = ["still", "mover", "masher", "shooter", "dodger"]
+bot_weights = [0.02, 0.03, 0.40, 0.45, 0.10]
 snapshot_every = 10
 
 [eval]
@@ -45,7 +60,7 @@ threads = 4
 rounds = 2
 
 [run]
-updates = 15000
+updates = 8000
 checkpoint_every = 50
 device = "auto"
 torch_threads = 2

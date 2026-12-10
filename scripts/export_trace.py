@@ -420,6 +420,8 @@ def main() -> None:
     args = ap.parse_args()
 
     device = torch.device(args.device)
+    if device.type == "cpu":
+        torch.set_num_threads(2)
     p0, state0 = resolve_player(args.ckpt, device)
     assert p0.model is not None and state0 is not None
     p1, state1 = resolve_player(args.opponent, device)

@@ -182,6 +182,8 @@ def summarize_records(records: list[dict[str, Any]], agent_name: str) -> dict[st
 
 def cmd_delay_sweep(args: argparse.Namespace) -> None:
     device = torch.device(args.device)
+    if device.type == "cpu":
+        torch.set_num_threads(2)
     delays = [int(x.strip()) for x in args.delays.split(",") if x.strip()]
     bots = [x.strip() for x in args.bots.split(",") if x.strip()]
     bot_objs = [bot_player(b) for b in bots]
@@ -262,6 +264,8 @@ def cmd_delay_sweep(args: argparse.Namespace) -> None:
 def cmd_arena(args: argparse.Namespace) -> None:
     """Run mirrored duplicate round-robin across checkpoints + bots and export Bradley-Terry Elo & matrix."""
     device = torch.device(args.device)
+    if device.type == "cpu":
+        torch.set_num_threads(2)
     players = []
     ckpt_meta: dict[str, dict[str, Any]] = {}
     first_k = 4

@@ -4,26 +4,62 @@
   "subtitle": "Tactical Grid-Card Combat RL & Attention X-Ray on a Single Consumer GPU",
   "repo_url": "https://github.com/masuexe/ainetto",
   "metrics_tb": "public/data/metrics_tb.json",
-  "delay_sweep": "public/data/preview_delay_sweep.json",
-  "arena_eval": null,
+  "delay_sweep": "public/data/delay_sweep.json",
+  "arena_eval": "public/data/arena_eval.json",
   "traces": [
     {
-      "id": "base-150-dodger",
-      "file": "public/data/preview_trace.json",
-      "title": "Baseline @150 vs Dodger (100ms Delay)",
-      "tag": "early-ckpt",
+      "id": "stage1-base-dodger",
+      "file": "public/data/trace_base_dodger.json",
+      "title": "Stage 1: Baseline @2650 vs Dodger (100ms)",
+      "tag": "showcase",
       "outcome": "win",
       "delay_ticks": 6,
-      "summary": "Early RTX 4060 checkpoint (150 updates, ~15 min of training) already locks attention onto enemy coordinates and fires aligned beam attacks."
+      "summary": "130.7M decisions on RTX 4060 (Elo 1235, EV 0.91): sharp Transformer attention locks onto enemy & attack lanes at full 1000 HP."
+    },
+    {
+      "id": "stage2-teacher-shooter",
+      "file": "public/data/trace_teacher_shooter.json",
+      "title": "Stage 2: Lookahead Teacher @1100 vs Shooter",
+      "tag": "ablation",
+      "outcome": "win",
+      "delay_ticks": 6,
+      "summary": "Warm-started with lookahead distillation + chip-landing bonus (0.03) under aggressive Shooter pressure."
+    },
+    {
+      "id": "stage3-post-fix",
+      "file": "public/data/trace_stage3_shooter.json",
+      "title": "Stage 3: Post-Fix Policy @50 vs Shooter",
+      "tag": "showcase",
+      "outcome": "win",
+      "delay_ticks": 6,
+      "summary": "After fixing the tired -> Beast Over custom-screen trap + 64-chunk accumulation; immediate surge vs Shooter."
+    },
+    {
+      "id": "h2h-teacher-vs-base",
+      "file": "public/data/trace_h2h_teacher_vs_base.json",
+      "title": "Neural vs Neural: Stage 2 Teacher vs Stage 1 Base",
+      "tag": "showcase",
+      "outcome": "h2h",
+      "delay_ticks": 6,
+      "summary": "Mirrored 1000 HP neural-vs-neural battle at 100ms delay: inspect how the policy tracks a live RL opponent."
     },
     {
       "id": "failure-delay30",
-      "file": "public/data/failure_delay30.json",
+      "file": "public/data/trace_failure_delay30.json",
       "title": "Failure Case: 500ms Reaction Delay vs Masher",
       "tag": "failure-case",
       "outcome": "loss",
       "delay_ticks": 30,
-      "summary": "Same @150 policy stressed at 30-tick (500ms) latency: stale observations cause late dodges and mistimed chip openings against rapid offense."
+      "summary": "Documented failure mode: forcing 30-tick (500ms) stale observations breaks dodging & chip timing under Masher pressure."
+    },
+    {
+      "id": "before-smoke10",
+      "file": "public/data/trace_early_smoke.json",
+      "title": "Before Training: Smoke @10 vs Dodger",
+      "tag": "early-ckpt",
+      "outcome": "baseline",
+      "delay_ticks": 6,
+      "summary": "10 PPO updates (~20K decisions): high-entropy unfocused actions before curriculum learning kicks in."
     }
   ]
 }

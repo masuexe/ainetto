@@ -261,17 +261,24 @@
                   <li><strong>Hybrid Policy Heads:</strong> 20-way joint fight action head (5 directions × Chip × Buster), 12-slot Custom Screen pointer head + 5 cross-form entries, and scalar value critic (~1.16M params, ~2.2M MACs/step).</li>
                 </ul>
 
-                <h3>Documented Limitations &amp; Failure Cases</h3>
+                <h3>Three-Stage Consumer-GPU Training Pipeline (180M+ Decisions)</h3>
                 <ul>
-                  <li><strong>Reaction-Delay Cliff:</strong> Stress-testing the same checkpoint from 100ms (<code>delay=6</code>) to 500ms (<code>delay=30</code>) exposes sharp win-rate drops against fast linear pressure, visible directly in the <em>Failure Case</em> replay and Delay Stress chart.</li>
-                  <li><strong>Stall / Judge-Ruling Tendency:</strong> Early baseline runs with high HP shaping can over-prioritize dodging into timeout decisions (<code>judged</code> rate), motivating the <code>exe6-fast</code> ablation (30 Hz cadence, chip-landing bonus, stronger stall penalty).</li>
-                  <li><strong>Cross-Runtime Parity Testing:</strong> Exported <code>.safetensors</code> checkpoints are validated against parity fixtures to confirm PyTorch ↔ Rust inference agreement within <code>1e-4</code>.</li>
+                  <li><strong>Stage 1 (<code>exe6-base</code>, 2,672 updates / 130.7M decisions):</strong> From-scratch RTX 4060 Laptop training with weak-to-strong HP curriculum (250 → 1000 HP) and PFSP self-play league. Reached Elo <code>1234.6</code>, Explained Variance <code>0.909</code>, and &gt;93% winrate vs <code>still</code>/<code>mover</code>/<code>dodger</code>.</li>
+                  <li><strong>Stage 2 (<code>exe6-teacher</code>, 1,108 updates / 51.6M decisions):</strong> Warm-started from Stage 1 with lookahead teacher distillation (<code>teacher_rate=0.15</code>, <code>teacher=0.3</code>), attack-chip landing bonus (<code>0.03</code>), and 80% bot focus on aggressive <code>masher</code> &amp; <code>shooter</code>.</li>
+                  <li><strong>Stage 3 (<code>exe6-stage3</code>, in progress):</strong> Warm-started from Stage 2 after fixing a custom-screen rule trap, scaling to 64-chunk gradient accumulation (<code>accumulate=4</code>), stronger stall penalty (<code>judged_cost=0.85</code>), and annealed HP shaping.</li>
+                </ul>
+
+                <h3>Documented Limitations &amp; Real Failure Cases</h3>
+                <ul>
+                  <li><strong>Failure Case #1 — Reaction-Delay Cliff (500ms Latency):</strong> Stress-testing the trained Stage 1 &amp; Stage 2 policies from 33ms (<code>delay=2</code>) to 500ms (<code>delay=30</code>) exposes sharp win-rate drops against rapid offense — directly inspectable in the <em>Failure Case</em> replay and Delay Stress chart.</li>
+                  <li><strong>Failure Case #2 — Discovered <code>tired → Beast Over</code> Custom-Screen Trap:</strong> While diagnosing why Stage 2 plateaued against <code>masher</code>/<code>shooter</code>, we uncovered a subtle custom-screen state-machine bug in the training navigator where entering a tired state trapped Beast Over selection. Fixing this trap in Stage 3 immediately lifted <code>shooter</code> and <code>masher</code> winrates.</li>
+                  <li><strong>Cross-Runtime Parity Verification:</strong> Exported <code>.safetensors</code> checkpoints are validated against parity fixtures (<code>.fixture.safetensors</code>) to confirm PyTorch ↔ Rust inference matches within <code>1e-4</code>.</li>
                 </ul>
 
                 <h3>Pre-Existing Components vs. Hackathon Work</h3>
                 <ul>
-                  <li><strong>Pre-existing:</strong> <code>saito</code> (MPL-2.0 community rollback/headless simulation engine, Rust observation encoder, and base <code>saito_ai</code> trainer).</li>
-                  <li><strong>Built for AI OpenBuild (Nov–Dec 2026):</strong> <code>ainetto</code> single-GPU RTX 4060 training workspace &amp; ablation configs (<code>baseline</code> vs <code>fastchip</code>), trained EXE6 policies, reaction-delay stress-test harness, zero-ROM attention trace exporter (<code>export_trace.py</code> &amp; <code>export_metrics.py</code>), and this interactive Web Battle &amp; Attention X-Ray Studio.</li>
+                  <li><strong>Pre-existing:</strong> <code>saito</code> (MPL-2.0 community rollback/headless simulation engine, Rust observation encoder, and base <code>saito_ai</code> PPO/league framework).</li>
+                  <li><strong>Built for AI OpenBuild (Nov–Dec 2026):</strong> <code>ainetto</code> single-GPU RTX 4060 multi-stage training configs &amp; curriculum/distillation experiments (<code>exe6-base</code> → <code>exe6-teacher</code> → <code>exe6-stage3</code>), custom-screen trap diagnosis, reaction-delay stress-test &amp; Bradley-Terry Elo evaluation suite, zero-ROM attention trace exporter (<code>export_trace.py</code> &amp; <code>export_metrics.py</code>), and this interactive Web Battle &amp; Attention X-Ray Studio.</li>
                 </ul>
               </div>
             </article>

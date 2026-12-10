@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "name": "Stage1-Base@2650",
+      "update": 2650,
+      "k": 4,
+      "hp": 1000,
+      "level": "hard",
+      "bots": [
+        "still",
+        "mover",
+        "masher",
+        "shooter",
+        "dodger"
+      ],
+      "rounds_per_pair": 1,
+      "sweep": [
+        {
+          "delay_ticks": 2,
+          "delay_ms": 33.3,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 8,
+          "losses": 2,
+          "draws": 0,
+          "winrate": 0.8,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 3.08,
+          "hits_taken_per_min": 38.46,
+          "chips_used_per_min": 5.28,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 0.5,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 0.5,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        },
+        {
+          "delay_ticks": 6,
+          "delay_ms": 100.0,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 9,
+          "losses": 1,
+          "draws": 0,
+          "winrate": 0.9,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 3.08,
+          "hits_taken_per_min": 37.93,
+          "chips_used_per_min": 5.25,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 0.5,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        },
+        {
+          "delay_ticks": 12,
+          "delay_ms": 200.0,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 9,
+          "losses": 1,
+          "draws": 0,
+          "winrate": 0.9,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 3.08,
+          "hits_taken_per_min": 52.67,
+          "chips_used_per_min": 5.51,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 0.5,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        },
+        {
+          "delay_ticks": 20,
+          "delay_ms": 333.3,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 9,
+          "losses": 1,
+          "draws": 0,
+          "winrate": 0.9,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 3.01,
+          "hits_taken_per_min": 48.85,
+          "chips_used_per_min": 5.57,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 0.5,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        },
+        {
+          "delay_ticks": 30,
+          "delay_ms": 500.0,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 9,
+          "losses": 1,
+          "draws": 0,
+          "winrate": 0.9,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 3.19,
+          "hits_taken_per_min": 48.69,
+          "chips_used_per_min": 5.64,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 0.5,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stage2-Teacher@1100",
+      "update": 1100,
+      "k": 4,
+      "hp": 1000,
+      "level": "hard",
+      "bots": [
+        "still",
+        "mover",
+        "masher",
+        "shooter",
+        "dodger"
+      ],
+      "rounds_per_pair": 1,
+      "sweep": [
+        {
+          "delay_ticks": 2,
+          "delay_ms": 33.3,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 9,
+          "losses": 1,
+          "draws": 0,
+          "winrate": 0.9,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 2.98,
+          "hits_taken_per_min": 54.4,
+          "chips_used_per_min": 6.15,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 0.5,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        },
+        {
+          "delay_ticks": 6,
+          "delay_ms": 100.0,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 9,
+          "losses": 1,
+          "draws": 0,
+          "winrate": 0.9,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 2.61,
+          "hits_taken_per_min": 50.23,
+          "chips_used_per_min": 6.3,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 0.5,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        },
+        {
+          "delay_ticks": 12,
+          "delay_ms": 200.0,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 10,
+          "losses": 0,
+          "draws": 0,
+          "winrate": 1.0,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 3.05,
+          "hits_taken_per_min": 65.08,
+          "chips_used_per_min": 6.27,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        },
+        {
+          "delay_ticks": 20,
+          "delay_ms": 333.3,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 8,
+          "losses": 2,
+          "draws": 0,
+          "winrate": 0.8,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 2.85,
+          "hits_taken_per_min": 56.2,
+          "chips_used_per_min": 6.41,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 0.0,
+              "wins": 0,
+              "losses": 2,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        },
+        {
+          "delay_ticks": 30,
+          "delay_ms": 500.0,
+          "rounds": 10,
+          "truncated": 0,
+          "wins": 10,
+          "losses": 0,
+          "draws": 0,
+          "winrate": 1.0,
+          "judged_rate": 0.0,
+          "avg_hp_gain": 0.0,
+          "attacks_landed_per_min": 3.04,
+          "hits_taken_per_min": 63.29,
+          "chips_used_per_min": 6.52,
+          "by_opponent": {
+            "bot:dodger": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:masher": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:mover": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:shooter": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            },
+            "bot:still": {
+              "rounds": 2,
+              "winrate": 1.0,
+              "wins": 2,
+              "losses": 0,
+              "draws": 0,
+              "avg_hp_gain": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

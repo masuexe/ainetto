@@ -224,14 +224,17 @@ function renderExperiments() {
 
   if (tb && tb.runs) {
     const runNames = Object.keys(tb.runs);
-    const primary = tb.runs[runNames[0]];
+    const primary = tb.runs["exe6-base"] || tb.runs[runNames[0]];
     const lat = primary.latest || {};
+    const totalDec = runNames.reduce((acc, n) => acc + (tb.runs[n].latest?.decisions || 0), 0);
+    const peakElo = Math.max(...runNames.map((n) => tb.runs[n].latest?.["elo/learner"] || 0));
+    const peakSps = Math.max(...runNames.map((n) => tb.runs[n].latest?.sps_decisions || 0));
     const kpis = [
-      { label: "Latest Learner Elo", val: lat["elo/learner"] ? lat["elo/learner"].toFixed(1) : "--", sub: `${primary.name} @ update ${primary.max_update}` },
-      { label: "Total RL Decisions", val: lat.decisions ? `${(lat.decisions / 1e6).toFixed(2)}M` : "--", sub: "Headless EXE6 steps trained" },
-      { label: "RTX 4060 Throughput", val: lat.sps_decisions ? `${Math.round(lat.sps_decisions)}/s` : "--", sub: "Decisions per second (single laptop GPU)" },
-      { label: "Explained Variance", val: lat["ppo/explained_variance"] ? lat["ppo/explained_variance"].toFixed(3) : "--", sub: "Value critic prediction accuracy" },
-      { label: "HP Curriculum Level", val: lat.hp_level ? `${Math.round(lat.hp_level)} HP` : "--", sub: "Weak-to-strong 250 → 1000 HP ramp" },
+      { label: "Peak League Elo", val: peakElo > 0 ? peakElo.toFixed(1) : "--", sub: `${runNames.length} training stages tracked` },
+      { label: "Total RL Decisions", val: totalDec > 0 ? `${(totalDec / 1e6).toFixed(1)}M` : "--", sub: "Across Stage 1–3 on RTX 4060" },
+      { label: "RTX 4060 Throughput", val: peakSps > 0 ? `${Math.round(peakSps)}/s` : "--", sub: "Headless decisions/sec (laptop GPU)" },
+      { label: "Value Explained Var", val: lat["ppo/explained_variance"] ? lat["ppo/explained_variance"].toFixed(3) : "--", sub: `${primary.name} @ update ${primary.max_update}` },
+      { label: "HP Curriculum", val: lat.hp_level ? `${Math.round(lat.hp_level)} HP` : "--", sub: "Weak-to-strong 250 → 1000 HP ramp" },
     ];
     for (const k of kpis) {
       const card = document.createElement("div");

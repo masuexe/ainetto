@@ -181,13 +181,13 @@ export function renderArenaTable(host, statusEl, arenaData) {
     statusEl.textContent = "Run ./scripts/ainetto.sh metrics arena after training completes";
     host.innerHTML = `
       <p class="muted">
-        Once <code>exe6-base</code> and <code>exe6-fast</code> finish training, run mirrored duplicate arena evaluation to populate the head-to-head Bradley-Terry Elo leaderboard and winrate matrix here automatically.
+        Run mirrored duplicate arena evaluation to populate the head-to-head Bradley-Terry Elo leaderboard and winrate matrix here automatically.
       </p>`;
     return;
   }
 
   const cfg = arenaData.config || {};
-  statusEl.textContent = `HP=${cfg.hp} · delay=${cfg.delay_ticks} ticks · ${cfg.rounds_per_pair}× mirrored deals`;
+  statusEl.textContent = `HP=${cfg.hp} · delay=${cfg.delay_ticks} ticks (${Math.round((cfg.delay_ticks || 6) * 1000 / 60)}ms) · ${cfg.rounds_per_pair}× mirrored deals`;
 
   const table = document.createElement("table");
   table.className = "data-table mono";
@@ -218,4 +218,38 @@ export function renderArenaTable(host, statusEl, arenaData) {
         .join("")}
     </tbody>`;
   host.appendChild(table);
+
+  if (arenaData.matrix && arenaData.leaderboard.length > 1) {
+    const names = arenaData.leaderboard.map((r) => r.name);
+    const title = document.createElement("h3");
+    title.textContent = "Head-to-Head Mirrored Winrate Matrix (Row vs Column)";
+    host.appendChild(title);
+
+    const mTable = document.createElement("table");
+    mTable.className = "data-table mono";
+    const headCols = names.map((n) => `<th>${n.replace(/^bot:/, "")}</th>`).join("");
+    const bodyRows = names
+      .map((me) => {
+        const cells = names
+          .map((opp) => {
+            if (me === opp) return `<td style="color:#475569;">—</td>`;
+            const c = arenaData.matrix[me]?.[opp];
+            if (!c) return `<td style="color:#475569;">—</td>`;
+            const pct = Math.round(c.winrate * 100);
+            const bg =
+              pct >= 70
+                ? "rgba(52,211,153,0.18)"
+                : pct <= 35
+                  ? "rgba(248,113,113,0.18)"
+                  : "rgba(148,163,184,0.08)";
+            const fg = pct >= 70 ? "#34d399" : pct <= 35 ? "#f87171" : "#e2e8f0";
+            return `<td style="background:${bg};color:${fg};font-weight:600;" title="${me} vs ${opp}: ${c.wins}W-${c.draws}D-${c.losses}L (avg HP gain ${c.avg_hp_gain >= 0 ? "+" : ""}${c.avg_hp_gain})">${pct}%</td>`;
+          })
+          .join("");
+        return `<tr><td><strong>${me}</strong></td>${cells}</tr>`;
+      })
+      .join("");
+    mTable.innerHTML = `<thead><tr><th>Player \\ Opp</th>${headCols}</tr></thead><tbody>${bodyRows}</tbody>`;
+    host.appendChild(mTable);
+  }
 }
